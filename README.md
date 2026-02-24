@@ -4,9 +4,10 @@
 
 ## 도메인별 DB 구성
 
-| 도메인  | 기술       | 버전 | 포트 |
-|---------|------------|------|------|
-| product | PostgreSQL | 16.2 | 5432 |
+| 도메인   | 기술       | 버전 | 포트  |
+|----------|------------|------|-------|
+| product  | PostgreSQL | 16.2 | 54320 |
+| customer | MariaDB    | 11.3 | 33060 |
 
 ## 사전 요구사항
 
@@ -35,6 +36,7 @@ docker-compose down -v
 
 ## 접속 정보
 
-| 도메인  | Host      | Port | Database        | User            |
-|---------|-----------|------|-----------------|-----------------|
-| product | localhost | 5432 | commerce_product | commerce_product |
+| 도메인   | Host      | Port  | Database          | User              |
+|----------|-----------|-------|-------------------|-------------------|
+| product  | localhost | 54320 | commerce_product  | commerce_product  |
+| customer | localhost | 33060 | commerce_customer | commerce_customer |

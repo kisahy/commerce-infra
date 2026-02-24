@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: ${PRODUCT_POSTGRES_USER}
       POSTGRES_PASSWORD: ${PRODUCT_POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "54320:5432"
     volumes:
       - postgresql_data:/var/lib/postgresql/data
       - ./docker/postgresql/init:/docker-entrypoint-initdb.d
@@ -20,8 +20,31 @@ services:
       timeout: 5s
       retries: 5
 
+  mariadb:
+    image: mariadb:11.3
+    container_name: commerce-customer-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${CUSTOMER_MARIADB_DB}
+      MARIADB_USER: ${CUSTOMER_MARIADB_USER}
+      MARIADB_PASSWORD: ${CUSTOMER_MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${CUSTOMER_MARIADB_ROOT_PASSWORD}
+    ports:
+      - "33060:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d
+    networks:
+      - commerce-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   postgresql_data:
+  mariadb_data:
 
 networks:
   commerce-network:
